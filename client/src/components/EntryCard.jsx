@@ -35,7 +35,7 @@ export default function EntryCard({ entry, onEdit, onDelete }) {
         </div>
         <div className="stat">
           <span className="stat-label">Time</span>
-          <span className="stat-value">{shotTime || '—'}</span>
+          <span className="stat-value">{shotTime !== '' && shotTime != null ? `${shotTime}s` : '—'}</span>
         </div>
         <div className="stat">
           <span className="stat-label">Ratio</span>

@@ -48,7 +48,7 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
       roastName: form.roastName.trim(),
       inputG: parseFloat(form.inputG),
       outputG: parseFloat(form.outputG),
-      shotTime: form.shotTime.trim(),
+      shotTime: form.shotTime === '' ? '' : parseInt(form.shotTime, 10),
       ratio,
     })
   }
@@ -103,13 +103,15 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
           />
         </label>
         <label>
-          Shot Time
+          Shot Time (s)
           <input
-            type="text"
+            type="number"
             name="shotTime"
             value={form.shotTime}
             onChange={handleChange}
-            placeholder="e.g. 28s"
+            min="0"
+            step="1"
+            placeholder="e.g. 28"
           />
         </label>
         <label>
