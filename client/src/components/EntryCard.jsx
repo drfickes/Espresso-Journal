@@ -1,5 +1,5 @@
 export default function EntryCard({ entry, onEdit, onDelete }) {
-  const { id, date, roastName, inputG, outputG, shotTime, ratio, dialIn, taste, body, acidity, rating } = entry
+  const { id, date, roastName, inputG, outputG, shotTime, ratio, grind, dialIn, taste, body, acidity, rating } = entry
 
   const displayDate = new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
     weekday: 'short',
@@ -41,6 +41,12 @@ export default function EntryCard({ entry, onEdit, onDelete }) {
           <span className="stat-label">Ratio</span>
           <span className="stat-value">{ratio || '—'}</span>
         </div>
+        {grind != null && grind !== '' && (
+          <div className="stat">
+            <span className="stat-label">Grind</span>
+            <span className="stat-value">{grind}</span>
+          </div>
+        )}
         {rating > 0 && (
           <div className="stat">
             <span className="stat-label">Rating</span>

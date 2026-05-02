@@ -92,14 +92,46 @@
   margin-bottom: 20px;
 }
 
+/* Top row: date + roast name */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-.form-grid label {
+/* Mid row: shot fields (left) + grind dial (right) */
+.form-mid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.form-fields-left {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: space-evenly;
+}
+
+.form-dial-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.form-dial-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Shared label + input styles for both grid sections */
+.form-grid label,
+.form-fields-left label {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -108,7 +140,8 @@
   color: var(--text);
 }
 
-.form-grid input {
+.form-grid input,
+.form-fields-left input {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -118,9 +151,51 @@
   width: 100%;
 }
 
-.form-grid input:focus {
+.form-grid input:focus,
+.form-fields-left input:focus {
   outline: none;
   border-color: var(--espresso);
+}
+
+/* Grind dial */
+.grind-dial-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.grind-dial-input {
+  position: absolute;
+  top: 96px; /* CY(110) - half input height(14) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 28px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-strong);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0;
+  z-index: 1;
+  cursor: text;
+}
+
+.grind-dial-input:focus {
+  outline: none;
+  border-color: var(--espresso);
+}
+
+.grind-dial-input::-webkit-inner-spin-button,
+.grind-dial-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.grind-dial-input[type=number] {
+  -moz-appearance: textfield;
 }
 
 .input-readonly {
