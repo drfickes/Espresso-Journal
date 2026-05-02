@@ -424,6 +424,252 @@
   color: #C4904A;
 }
 
+/* ── Dashboard ──────────────────────────────────── */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-empty {
+  text-align: center;
+  color: var(--text);
+  opacity: 0.6;
+  padding: 64px 0;
+  font-size: 15px;
+}
+
+.dash-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dash-filter-label {
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.roast-filter {
+  position: relative;
+  width: 220px;
+}
+
+.roast-filter-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.roast-filter-input {
+  width: 100%;
+  padding: 7px 30px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.roast-filter-input:focus {
+  outline: none;
+  border-color: var(--espresso);
+  cursor: text;
+}
+
+.roast-filter-clear,
+.roast-filter-caret {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.roast-filter-clear:hover {
+  opacity: 1;
+}
+
+.roast-filter-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.12);
+  z-index: 100;
+  overflow: hidden;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.roast-filter-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.roast-filter-option:hover {
+  background: rgba(44, 24, 16, 0.06);
+}
+
+.roast-filter-option.selected {
+  color: var(--espresso);
+  font-weight: 600;
+}
+
+.roast-filter-empty {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.dash-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dash-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 20px 12px;
+  box-shadow: var(--shadow);
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text);
+  opacity: 0.55;
+  margin-bottom: 14px;
+}
+
+.panel-sub {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
+.panel-empty {
+  text-align: center;
+  color: var(--text);
+  opacity: 0.5;
+  padding: 28px 16px;
+  font-size: 13px;
+}
+
+/* Recipe cards */
+
+.recipe-cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.recipe-card {
+  flex: 1;
+  min-width: 140px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.recipe-roast {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 10px;
+}
+
+.recipe-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.recipe-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recipe-stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.recipe-stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+/* Taste distribution */
+
+.dist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.mini-bar-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.55;
+  text-align: center;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Chart tooltip */
+
+.chart-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  color: var(--text-strong);
+  line-height: 1.7;
+}
+
+.ct-roast {
+  font-weight: 600;
+}
+
 /* ── Entry grid ─────────────────────────────────── */
 
 .entry-list {

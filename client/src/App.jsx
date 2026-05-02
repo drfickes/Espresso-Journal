@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import EntryForm from './components/EntryForm'
 import EntryList from './components/EntryList'
+import Dashboard from './components/Dashboard'
 import { testEntries } from './data/testEntries'
 import './App.css'
 
@@ -78,6 +79,12 @@ export default function App() {
         >
           Journal
         </button>
+        <button
+          className={`tab-btn${activeTab === 'dashboard' ? ' active' : ''}`}
+          onClick={() => handleTabChange('dashboard')}
+        >
+          Dashboard
+        </button>
       </nav>
 
       <main className="app-main">
@@ -113,6 +120,9 @@ export default function App() {
               columns={columns}
             />
           </>
+        )}
+        {activeTab === 'dashboard' && (
+          <Dashboard entries={entries} />
         )}
       </main>
     </div>
