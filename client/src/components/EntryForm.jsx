@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import GrindDial from './GrindDial'
 
 function today() {
   return new Date().toISOString().split('T')[0]
@@ -23,6 +24,7 @@ const defaultForm = {
   inputG: '18',
   outputG: '36',
   shotTime: '',
+  grind: '',
   dialIn: false,
   taste: '',
   body: '',
@@ -39,6 +41,7 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
           inputG: String(initialValues.inputG),
           outputG: String(initialValues.outputG),
           shotTime: initialValues.shotTime,
+          grind: initialValues.grind ?? '',
           dialIn: initialValues.dialIn ?? false,
           taste: initialValues.taste ?? '',
           body: initialValues.body ?? '',
@@ -52,6 +55,7 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
   const tastingRequired = !form.dialIn
   const isValid =
     form.roastName.trim() &&
+    form.grind !== '' &&
     (!tastingRequired || (form.taste && form.body && form.acidity && form.rating > 0))
 
   function handleChange(e) {
@@ -74,6 +78,7 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
       outputG: parseFloat(form.outputG),
       shotTime: form.shotTime === '' ? '' : parseInt(form.shotTime, 10),
       ratio,
+      grind: parseInt(String(form.grind), 10),
       dialIn: form.dialIn,
       taste: form.taste,
       body: form.body,
@@ -86,6 +91,7 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
     <form className="entry-form" onSubmit={handleSubmit}>
       <h2>{initialValues ? 'Edit Shot' : 'Log a Shot'}</h2>
 
+      {/* Top row: date and roast name */}
       <div className="form-grid">
         <label>
           Date
@@ -102,46 +108,57 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
             required
           />
         </label>
-        <label>
-          Input (g)
-          <input
-            type="number"
-            name="inputG"
-            value={form.inputG}
-            onChange={handleChange}
-            step="0.1"
-            min="0"
-            required
-          />
-        </label>
-        <label>
-          Output (g)
-          <input
-            type="number"
-            name="outputG"
-            value={form.outputG}
-            onChange={handleChange}
-            step="0.1"
-            min="0"
-            required
-          />
-        </label>
-        <label>
-          Shot Time (s)
-          <input
-            type="number"
-            name="shotTime"
-            value={form.shotTime}
-            onChange={handleChange}
-            min="0"
-            step="1"
-            placeholder="e.g. 28"
-          />
-        </label>
-        <label>
-          Ratio
-          <input type="text" value={ratio} readOnly className="input-readonly" />
-        </label>
+      </div>
+
+      {/* Mid row: shot fields on left, grind dial on right */}
+      <div className="form-mid">
+        <div className="form-fields-left">
+          <label>
+            Input (g)
+            <input
+              type="number"
+              name="inputG"
+              value={form.inputG}
+              onChange={handleChange}
+              step="0.1"
+              min="0"
+              required
+            />
+          </label>
+          <label>
+            Output (g)
+            <input
+              type="number"
+              name="outputG"
+              value={form.outputG}
+              onChange={handleChange}
+              step="0.1"
+              min="0"
+              required
+            />
+          </label>
+          <label>
+            Shot Time (s)
+            <input
+              type="number"
+              name="shotTime"
+              value={form.shotTime}
+              onChange={handleChange}
+              min="0"
+              step="1"
+              placeholder="e.g. 28"
+            />
+          </label>
+          <label>
+            Ratio
+            <input type="text" value={ratio} readOnly className="input-readonly" />
+          </label>
+        </div>
+
+        <div className="form-dial-col">
+          <span className="form-dial-label">Grind</span>
+          <GrindDial value={form.grind} onChange={v => setField('grind', v)} />
+        </div>
       </div>
 
       <label className="checkbox-label">
