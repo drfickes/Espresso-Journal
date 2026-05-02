@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import GrindDial from './GrindDial'
+import { useWeather } from '../hooks/useWeather'
 
 function today() {
   return new Date().toISOString().split('T')[0]
@@ -30,6 +31,7 @@ const defaultForm = {
   body: '',
   acidity: '',
   rating: 0,
+  weatherCity: 'New York City',
 }
 
 export default function EntryForm({ onSubmit, onCancel, initialValues }) {
@@ -47,9 +49,21 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
           body: initialValues.body ?? '',
           acidity: initialValues.acidity ?? '',
           rating: initialValues.rating ?? 0,
+          weatherCity: initialValues.weatherCity ?? 'New York City',
         }
       : defaultForm
   )
+
+  const [debouncedCity, setDebouncedCity] = useState(
+    initialValues?.weatherCity ?? 'New York City'
+  )
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedCity(form.weatherCity || 'New York City'), 700)
+    return () => clearTimeout(t)
+  }, [form.weatherCity])
+
+  const { tempF, humidity, loading: weatherLoading } = useWeather(form.date, debouncedCity)
 
   const ratio = calcRatio(form.inputG, form.outputG)
   const tastingRequired = !form.dialIn
@@ -84,6 +98,9 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
       body: form.body,
       acidity: form.acidity,
       rating: form.rating,
+      weatherCity: form.weatherCity || 'New York City',
+      tempF: tempF ?? null,
+      humidity: humidity ?? null,
     })
   }
 
@@ -91,7 +108,6 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
     <form className="entry-form" onSubmit={handleSubmit}>
       <h2>{initialValues ? 'Edit Shot' : 'Log a Shot'}</h2>
 
-      {/* Top row: date and roast name */}
       <div className="form-grid">
         <label>
           Date
@@ -110,7 +126,37 @@ export default function EntryForm({ onSubmit, onCancel, initialValues }) {
         </label>
       </div>
 
-      {/* Mid row: shot fields on left, grind dial on right */}
+      <div className="form-weather">
+        <label>
+          City
+          <input
+            type="text"
+            name="weatherCity"
+            value={form.weatherCity}
+            onChange={handleChange}
+            placeholder="New York City"
+          />
+        </label>
+        <label>
+          Temp
+          <input
+            type="text"
+            value={weatherLoading ? 'Loading…' : tempF != null ? `${tempF}°F` : '—'}
+            readOnly
+            className="input-readonly"
+          />
+        </label>
+        <label>
+          Humidity
+          <input
+            type="text"
+            value={weatherLoading ? 'Loading…' : humidity != null ? `${humidity}%` : '—'}
+            readOnly
+            className="input-readonly"
+          />
+        </label>
+      </div>
+
       <div className="form-mid">
         <div className="form-fields-left">
           <label>
