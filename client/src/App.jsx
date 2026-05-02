@@ -1,17 +1,28 @@
 import { useState, useEffect } from 'react'
 import EntryForm from './components/EntryForm'
 import EntryList from './components/EntryList'
+import { testEntries } from './data/testEntries'
 import './App.css'
 
 const STORAGE_KEY = 'espresso-journal'
 
+function loadEntries() {
+  const stored = localStorage.getItem(STORAGE_KEY)
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored)
+      if (parsed.length > 0) return parsed
+    } catch {}
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(testEntries))
+  return testEntries
+}
+
 export default function App() {
-  const [entries, setEntries] = useState(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return stored ? JSON.parse(stored) : []
-  })
+  const [entries, setEntries] = useState(loadEntries)
   const [editingEntry, setEditingEntry] = useState(null)
-  const [showForm, setShowForm] = useState(false)
+  const [activeTab, setActiveTab] = useState('journal')
+  const [columns, setColumns] = useState(2)
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
@@ -19,12 +30,14 @@ export default function App() {
 
   function addEntry(entry) {
     setEntries(prev => [{ ...entry, id: Date.now().toString() }, ...prev])
-    setShowForm(false)
+    setEditingEntry(null)
+    setActiveTab('journal')
   }
 
   function updateEntry(updated) {
     setEntries(prev => prev.map(e => (e.id === updated.id ? updated : e)))
     setEditingEntry(null)
+    setActiveTab('journal')
   }
 
   function deleteEntry(id) {
@@ -33,31 +46,74 @@ export default function App() {
 
   function handleEdit(entry) {
     setEditingEntry(entry)
-    setShowForm(false)
+    setActiveTab('log')
+  }
+
+  function handleCancel() {
+    setEditingEntry(null)
+    setActiveTab('journal')
+  }
+
+  function handleTabChange(tab) {
+    if (tab === 'log' && activeTab !== 'log') setEditingEntry(null)
+    setActiveTab(tab)
   }
 
   return (
     <div className="app">
       <header className="app-header">
         <h1>Espresso Journal</h1>
-        {!showForm && !editingEntry && (
-          <button className="btn btn-primary" onClick={() => setShowForm(true)}>
-            + Log Shot
-          </button>
-        )}
       </header>
+
+      <nav className="tab-bar">
+        <button
+          className={`tab-btn${activeTab === 'log' ? ' active' : ''}`}
+          onClick={() => handleTabChange('log')}
+        >
+          Log
+        </button>
+        <button
+          className={`tab-btn${activeTab === 'journal' ? ' active' : ''}`}
+          onClick={() => handleTabChange('journal')}
+        >
+          Journal
+        </button>
+      </nav>
+
       <main className="app-main">
-        {showForm && (
-          <EntryForm onSubmit={addEntry} onCancel={() => setShowForm(false)} />
+        {activeTab === 'log' && (
+          <EntryForm
+            key={editingEntry?.id ?? 'new'}
+            onSubmit={editingEntry ? updateEntry : addEntry}
+            onCancel={handleCancel}
+            initialValues={editingEntry}
+          />
         )}
-        <EntryList
-          entries={entries}
-          editingId={editingEntry?.id}
-          onEdit={handleEdit}
-          onDelete={deleteEntry}
-          onUpdateEntry={updateEntry}
-          onCancelEdit={() => setEditingEntry(null)}
-        />
+
+        {activeTab === 'journal' && (
+          <>
+            <div className="journal-controls">
+              <label className="columns-control">
+                <span>Columns</span>
+                <input
+                  type="range"
+                  min="1"
+                  max="4"
+                  step="1"
+                  value={columns}
+                  onChange={e => setColumns(Number(e.target.value))}
+                />
+                <span className="columns-value">{columns}</span>
+              </label>
+            </div>
+            <EntryList
+              entries={entries}
+              onEdit={handleEdit}
+              onDelete={deleteEntry}
+              columns={columns}
+            />
+          </>
+        )}
       </main>
     </div>
   )

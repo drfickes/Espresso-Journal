@@ -3,16 +3,15 @@
 }
 
 :root {
-  --bg: #FAF8F5;
+  --bg: #F4EDE6;
   --surface: #FFFFFF;
-  --border: #E0D8D0;
-  --text: #4A4040;
+  --border: #DDD0C6;
+  --text: #5C4A42;
   --text-strong: #1A1210;
   --espresso: #2C1810;
   --espresso-hover: #3D2318;
   --danger: #B94040;
-  --danger-hover: #962E2E;
-  --shadow: 0 1px 3px rgba(44, 24, 16, 0.08), 0 1px 2px rgba(44, 24, 16, 0.04);
+  --shadow: 0 1px 3px rgba(44, 24, 16, 0.09), 0 1px 2px rgba(44, 24, 16, 0.05);
 
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
