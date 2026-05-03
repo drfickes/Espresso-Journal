@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import EntryForm from './components/EntryForm'
 import EntryList from './components/EntryList'
 import Dashboard from './components/Dashboard'
+import GenerateDraft from './components/GenerateDraft'
 import { testEntries } from './data/testEntries'
 import './App.css'
 
@@ -85,6 +86,12 @@ export default function App() {
         >
           Dashboard
         </button>
+        <button
+          className={`tab-btn${activeTab === 'draft' ? ' active' : ''}`}
+          onClick={() => handleTabChange('draft')}
+        >
+          Generate Draft
+        </button>
       </nav>
 
       <main className="app-main">
@@ -123,6 +130,9 @@ export default function App() {
         )}
         {activeTab === 'dashboard' && (
           <Dashboard entries={entries} />
+        )}
+        {activeTab === 'draft' && (
+          <GenerateDraft entries={entries} />
         )}
       </main>
     </div>

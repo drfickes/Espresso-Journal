@@ -1,3 +1,130 @@
+/* ── Generate Draft ─────────────────────────────── */
+
+.draft-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 700px;
+}
+
+.draft-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.draft-form h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.draft-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.draft-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.draft-field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.draft-checkboxes {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.draft-error {
+  font-size: 13px;
+  color: var(--danger);
+  background: rgba(254, 242, 242, 0.8);
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.draft-output {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.draft-output-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.draft-output-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text);
+  opacity: 0.55;
+}
+
+.draft-textarea {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  padding: 16px;
+  border: none;
+  background: var(--bg);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.draft-textarea:focus {
+  outline: none;
+}
+
+.draft-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 24px;
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.draft-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--espresso);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 /* ── Layout ─────────────────────────────────────── */
 
 .app {
