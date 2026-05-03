@@ -223,13 +223,23 @@ const INCLUDE_OPTIONS = [
 export default function GenerateDraft({ entries }) {
   const allRoasts = [...new Set(entries.map(e => e.roastName))].sort()
 
-  const [roast,      setRoast]      = useState(null)
-  const [tone,       setTone]       = useState('personal')
-  const [includes,   setIncludes]   = useState({ dialIn: true, tasting: true, recipe: true })
-  const [draft,      setDraft]      = useState('')
-  const [generating, setGenerating] = useState(false)
-  const [error,      setError]      = useState(null)
-  const [copied,     setCopied]     = useState(false)
+  const [roast,         setRoast]         = useState(null)
+  const [tone,          setTone]          = useState('personal')
+  const [includes,      setIncludes]      = useState({ dialIn: true, tasting: true, recipe: true })
+  const [draft,         setDraft]         = useState('')
+  const [draftKey,      setDraftKey]      = useState(null)
+  const [generating,    setGenerating]    = useState(false)
+  const [error,         setError]         = useState(null)
+  const [copied,        setCopied]        = useState(false)
+  const [publishing,    setPublishing]    = useState(false)
+  const [publishResult, setPublishResult] = useState(null)
+  const [publishError,  setPublishError]  = useState(null)
+
+  // A key representing the current option combination
+  const currentKey = roast ? `${roast}|${tone}|${JSON.stringify(includes)}` : null
+
+  // Draft is stale when options change after generation
+  const draftStale = !!(draft && draftKey && draftKey !== currentKey)
 
   function toggleInclude(id) {
     setIncludes(prev => ({ ...prev, [id]: !prev[id] }))
@@ -240,14 +250,39 @@ export default function GenerateDraft({ entries }) {
     setGenerating(true)
     setError(null)
     setDraft('')
+    setPublishResult(null)
+    setPublishError(null)
     try {
       const roastEntries = entries.filter(e => e.roastName === roast)
       const result = await generateDraft(roast, roastEntries, tone, includes)
       setDraft(result)
+      setDraftKey(currentKey)
     } catch (err) {
       setError(err.message)
     } finally {
       setGenerating(false)
+    }
+  }
+
+  async function handlePublish() {
+    if (!draft || draftStale || publishing) return
+    setPublishing(true)
+    setPublishError(null)
+    setPublishResult(null)
+    try {
+      const roastEntries = entries.filter(e => e.roastName === roast)
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: roast, draft, entries: roastEntries }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error ?? 'WordPress API error')
+      setPublishResult(data)
+    } catch (err) {
+      setPublishError(err.message)
+    } finally {
+      setPublishing(false)
     }
   }
 
@@ -259,6 +294,7 @@ export default function GenerateDraft({ entries }) {
   }
 
   const canGenerate = roast && !generating
+  const canPublish  = !!draft && !draftStale && !publishing && !generating
 
   return (
     <div className="draft-page">
@@ -325,10 +361,22 @@ export default function GenerateDraft({ entries }) {
           ) : (
             <>
               <div className="draft-output-toolbar">
-                <span className="draft-output-label">Draft</span>
-                <button className="btn btn-ghost btn-sm" onClick={handleCopy}>
-                  {copied ? 'Copied!' : 'Copy'}
-                </button>
+                <span className="draft-output-label">
+                  Draft
+                  {draftStale && <span className="draft-stale-badge">Options changed — regenerate to publish</span>}
+                </span>
+                <div className="draft-toolbar-actions">
+                  <button className="btn btn-ghost btn-sm" onClick={handleCopy}>
+                    {copied ? 'Copied!' : 'Copy'}
+                  </button>
+                  <button
+                    className="btn btn-ghost btn-sm"
+                    onClick={handlePublish}
+                    disabled={!canPublish}
+                  >
+                    {publishing ? 'Publishing…' : 'Publish to WordPress'}
+                  </button>
+                </div>
               </div>
               <textarea
                 className="draft-textarea"
@@ -336,6 +384,15 @@ export default function GenerateDraft({ entries }) {
                 onChange={e => setDraft(e.target.value)}
                 spellCheck
               />
+              {publishResult && (
+                <div className="draft-publish-success">
+                  Draft saved to WordPress.{' '}
+                  <a href={publishResult.editLink} target="_blank" rel="noopener noreferrer">
+                    Edit in WordPress
+                  </a>
+                </div>
+              )}
+              {publishError && <div className="draft-error draft-error-inline">{publishError}</div>}
             </>
           )}
         </div>

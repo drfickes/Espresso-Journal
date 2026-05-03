@@ -69,8 +69,47 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.draft-toolbar-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.draft-stale-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  opacity: 0.5;
+  margin-left: 10px;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.draft-publish-success {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #166534;
+  background: #f0fdf4;
+  border-top: 1px solid #bbf7d0;
+}
+
+.draft-publish-success a {
+  color: #166534;
+  font-weight: 600;
+}
+
+.draft-error-inline {
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
 }
 
 .draft-output-label {
